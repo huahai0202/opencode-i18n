@@ -2,7 +2,7 @@
  * Static command inventory extractor for locale-pack maintenance.
  *
  * Reads the OpenCode source (anomalyco/opencode, pinned to the installed
- * release tag, e.g. v2.0.10) plus the runtime commands-dump.json, merges them
+ * release tag, e.g. v2.4.5) plus the runtime commands-dump.json, merges them
  * into one inventory, and diffs it against each locale pack: missing ids /
  * missing title variants / missing groups / stale ids.
  *
@@ -12,8 +12,8 @@
  *
  * Two registration shapes are scanned:
  * - keymap command literals (`id: "..."` with `run`) — the normal shape;
- * - legacy block registrations (`name: "..."` + `title:`, mapped to keymap
- *   commands later, used by app.tsx / prompt/index.tsx in 2.0.x).
+ * - block registrations (`name: "..."` + `title:`, mapped to keymap commands
+ *   later, used by app.tsx and some prompt routes).
  * Objects that merely contain commands are excluded: `setup:` marks a
  * Plugin.define body and `render:` marks a storybook Story — their nested
  * `run`s belong to the inner commands, not to the plugin/story id.
@@ -71,7 +71,7 @@ type Entry = {
 const inventory = new Map<string, Entry>()
 
 function entry(id: string) {
-  if (INTERACTIVE.test(id) && id !== "permission.mode") return undefined
+  if (INTERACTIVE.test(id)) return undefined
   let e = inventory.get(id)
   if (!e) inventory.set(id, (e = { titles: new Set(), groups: new Set(), palette: false, sources: new Set(), slashes: new Set() }))
   return e

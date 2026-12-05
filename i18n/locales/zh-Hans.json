@@ -98,6 +98,21 @@
         "Open command palette": "打开命令面板"
       }
     },
+    "composer.script.cancel": {
+      "titles": {
+        "Cancel script": "取消脚本"
+      }
+    },
+    "composer.script.down": {
+      "titles": {
+        "Next script": "下一个脚本"
+      }
+    },
+    "composer.script.up": {
+      "titles": {
+        "Previous script": "上一个脚本"
+      }
+    },
     "composer.shell.down": {
       "titles": {
         "Next shell": "下一个 shell"
@@ -280,6 +295,11 @@
         "Toggle diff viewer file tree": "切换差异视图文件树"
       }
     },
+    "diff.toggle_fullscreen": {
+      "titles": {
+        "Toggle diff viewer full screen": "切换差异视图全屏"
+      }
+    },
     "diff.toggle_view": {
       "titles": {
         "Toggle diff viewer split or unified view": "切换分栏/统一视图"
@@ -358,6 +378,11 @@
         "Connect an integration": "连接集成"
       }
     },
+    "model.dialog.usage": {
+      "titles": {
+        "Open usage limits from model dialog": "从模型对话框打开用量限额"
+      }
+    },
     "model.list": {
       "titles": {
         "Switch model": "切换模型",
@@ -373,6 +398,11 @@
     "opencode.debug": {
       "titles": {
         "View debug info": "查看调试信息"
+      }
+    },
+    "opencode.highlights": {
+      "titles": {
+        "Show release highlights": "查看版本更新摘要"
       }
     },
     "opencode.settings": {
@@ -399,19 +429,6 @@
       "titles": {
         "Focus terminal pane": "聚焦终端窗格",
         "Focus right pane": "聚焦右侧窗格"
-      }
-    },
-    "permission.mode": {
-      "titles": {
-        "Enable auto-approve permissions": "开启自动批准权限",
-        "Disable auto-approve permissions": "关闭自动批准权限",
-        "Toggle auto-approve permissions": "切换权限自动批准"
-      },
-      "description": "切换当前会话的权限自动批准"
-    },
-    "plugins.install": {
-      "titles": {
-        "Install plugin": "安装插件"
       }
     },
     "plugins.list": {
@@ -548,6 +565,12 @@
         "Delete pending prompt": "删除排队中的提示词"
       }
     },
+    "queued_prompt.undo": {
+      "titles": {
+        "Undo queued prompt": "撤销排队中的提示词",
+        "Undo": "撤销"
+      }
+    },
     "server.pair": {
       "titles": {
         "Pair device": "配对设备"
@@ -592,6 +615,11 @@
         "Go to previous child session": "进入上一个子会话"
       }
     },
+    "session.clear": {
+      "titles": {
+        "Clear session": "清空会话"
+      }
+    },
     "session.compact": {
       "titles": {
         "Compact session": "压缩会话上下文",
@@ -618,6 +646,11 @@
       "titles": {
         "Export session transcript": "导出会话记录",
         "Export session to editor": "导出会话到编辑器"
+      }
+    },
+    "session.find": {
+      "titles": {
+        "Find in session": "在会话中查找"
       }
     },
     "session.first": {
@@ -806,7 +839,8 @@
     "session.share": {
       "titles": {
         "Share session": "分享会话",
-        "Share current session": "分享当前会话"
+        "Share current session": "分享当前会话",
+        "Deprecated: session sharing was removed": "已弃用：会话分享功能已移除"
       }
     },
     "session.sidebar.toggle": {
@@ -960,7 +994,25 @@
     "session.unshare": {
       "titles": {
         "Unshare current session": "取消分享当前会话",
-        "Unshare session": "取消分享会话"
+        "Unshare session": "取消分享会话",
+        "Deprecated: session sharing was removed": "已弃用：会话分享功能已移除"
+      }
+    },
+    "session.verbosity.cycle": {
+      "titles": {
+        "Cycle transcript verbosity": "循环切换记录详细程度"
+      }
+    },
+    "speed.cycle": {
+      "titles": {
+        "Cycle model speeds": "循环切换模型速度",
+        "Speed cycle": "切换模型速度"
+      }
+    },
+    "speed.list": {
+      "titles": {
+        "List model speeds": "列出模型速度",
+        "Switch model speed": "切换模型速度"
       }
     },
     "stash.delete": {
@@ -1020,6 +1072,12 @@
         "Switch to light mode": "切换到浅色模式",
         "Switch between light and dark theme mode": "在明暗主题模式间切换",
         "Switch to dark mode": "切换到深色模式"
+      }
+    },
+    "usage.show": {
+      "titles": {
+        "View usage limits": "查看用量限额",
+        "View usage": "查看用量"
       }
     },
     "variant.cycle": {
@@ -1114,6 +1172,7 @@
   },
   "slash_commands": {
     "/agents": "切换智能体",
+    "/auth": "连接模型服务商",
     "/btw": "附带提问（基于会话上下文单次回答，不写入历史）",
     "/cd": "更改工作目录",
     "/clear": "新建会话",
@@ -1127,8 +1186,12 @@
     "/effort": "切换模型变体（思考强度）",
     "/exit": "退出应用（别名: /quit, /q）",
     "/export": "导出会话全文",
+    "/fast": "切换模型速度",
+    "/find": "在会话中查找",
     "/fork": "分叉会话",
     "/help": "显示帮助",
+    "/highlights": "查看版本更新摘要",
+    "/login": "连接模型服务商",
     "/mcps": "切换 MCP",
     "/models": "列出可用模型",
     "/new": "新建会话（别名: /clear）",
@@ -1146,8 +1209,8 @@
     "/resume": "切换会话",
     "/sessions": "切换会话（别名: /resume, /continue）",
     "/settings": "打开设置",
-    "/share": "分享会话",
     "/skills": "选择技能",
+    "/speed": "切换模型速度",
     "/stats": "查看使用统计",
     "/status": "查看状态",
     "/terminal": "新建终端",
@@ -1156,9 +1219,9 @@
     "/timeline": "跳转到消息",
     "/toggle-thinking": "切换思考过程可见性",
     "/undo": "撤销上一条消息",
-    "/unshare": "取消分享",
     "/update": "更新 OpenCode",
     "/upgrade": "更新 OpenCode",
+    "/usage": "查看用量限额",
     "/variants": "切换模型变体",
     "/web": "配对设备",
     "/worktrees": "管理工作区"
