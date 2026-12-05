@@ -180,9 +180,13 @@ function translateCommand(command: KeymapCommand, snapshot: Snapshot): KeymapCom
 
   const title = english ? entry?.titles.get(english) : undefined
 
-  const description =
+  const translatedDescription =
     entry?.description ??
     commandSlashNames(command).map((name) => snapshot.slashDescriptions.get(name)).find(Boolean)
+  // The command palette renders title and description on separate lines.
+  // If both translations are identical, keep the title and suppress the
+  // redundant description. Distinct descriptions remain useful context.
+  const description = title && translatedDescription === title ? undefined : translatedDescription
 
   const group = command.group ? snapshot.groups.get(command.group) : undefined
 
@@ -206,7 +210,7 @@ function translateCommand(command: KeymapCommand, snapshot: Snapshot): KeymapCom
     bind: false,
     run: () => false,
     ...(title ? { title } : {}),
-    ...(description ? { description } : {}),
+    ...(translatedDescription ? { description } : {}),
     ...(group ? { group } : {}),
   }
 }
